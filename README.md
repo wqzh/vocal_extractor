@@ -1,3 +1,5 @@
+[中文](README.md) | [英文](README_EN.md)
+
 # 人声 / 伴奏分离（Vocal Extractor）
 
 一个把歌曲片段拆成**人声**与**伴奏**两条独立音轨的演示项目。本仓库用于展示分离效果与推理性能，供试听对比。
@@ -69,6 +71,8 @@
 
 ### ▶ 在线试听页
 
+样例音频仅用于效果演示与试听对比，版权归各权利人所有，请勿用于商业用途。
+
 **[打开在线试听页 →](https://wqzh.github.io/vocal_extractor/)**
 
 一页放下 7 首歌、21 条音轨，每条都带播放按钮、进度条和时间显示；同一首歌的两条音轨可以同时播放，直接做「人声 / 伴奏」叠加对比。手机打开也能用。
@@ -78,7 +82,7 @@
 ### 逐条试听
 
 点表格里的链接，浏览器会用内置播放器直接打开该音频（不下载）。右鍵「另存为」可保存文件。
-
+<!-- 
 | # | 曲目 | 时长 | 原始片段 | 人声轨 | 伴奏轨 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Beyond《真的爱你》 | 49.6 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/Beyond%E3%80%8A%E7%9C%9F%E7%9A%84%E7%88%B1%E4%BD%A0%E3%80%8Bcut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/Beyond%E3%80%8A%E7%9C%9F%E7%9A%84%E7%88%B1%E4%BD%A0%E3%80%8Bcut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/Beyond%E3%80%8A%E7%9C%9F%E7%9A%84%E7%88%B1%E4%BD%A0%E3%80%8Bcut_%28Instrumental%29.mp3) |
@@ -87,7 +91,7 @@
 | 4 | 朴树《平凡之路》 | 18.8 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E6%9C%B4%E6%A0%91%E3%80%8A%E5%B9%B3%E5%87%A1%E4%B9%8B%E8%B7%AF%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%9C%B4%E6%A0%91%E3%80%8A%E5%B9%B3%E5%87%A1%E4%B9%8B%E8%B7%AF%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%9C%B4%E6%A0%91%E3%80%8A%E5%B9%B3%E5%87%A1%E4%B9%8B%E8%B7%AF%E3%80%8B-cut_%28Instrumental%29.mp3) |
 | 5 | 梁静茹《暖暖》 | 20.2 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E6%A2%81%E9%9D%99%E8%8C%B9%E3%80%8A%E6%9A%96%E6%9A%96%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%A2%81%E9%9D%99%E8%8C%B9%E3%80%8A%E6%9A%96%E6%9A%96%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%A2%81%E9%9D%99%E8%8C%B9%E3%80%8A%E6%9A%96%E6%9A%96%E3%80%8B-cut_%28Instrumental%29.mp3) |
 | 6 | 胡歌《逍遥叹》 | 21.6 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E8%83%A1%E6%AD%8C%E3%80%8A%E9%80%8D%E9%81%A5%E5%8F%B9%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E8%83%A1%E6%AD%8C%E3%80%8A%E9%80%8D%E9%81%A5%E5%8F%B9%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E8%83%A1%E6%AD%8C%E3%80%8A%E9%80%8D%E9%81%A5%E5%8F%B9%E3%80%8B-cut_%28Instrumental%29.mp3) |
-| 7 | 郑秀文《终身美丽》 | 17.0 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut_%28Instrumental%29.mp3) |
+| 7 | 郑秀文《终身美丽》 | 17.0 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut_%28Instrumental%29.mp3) | -->
 
 `examples/in` 放原始片段，`examples/out` 放分离结果。建议按「原始 → 人声 → 伴奏」的顺序听：
 
