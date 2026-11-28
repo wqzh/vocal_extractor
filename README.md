@@ -67,93 +67,43 @@
 
 ## 4. 效果展示（试听对比）
 
-`examples/in` 放的是 7 首流行歌曲的原始片段，`examples/out` 放的是对应分离结果。每首歌三个文件，建议按「原始 → 人声 → 伴奏」的顺序听一遍：
+### ▶ 在线试听页
+
+**[打开在线试听页 →](https://wqzh.github.io/vocal_extractor/)**
+
+一页放下 7 首歌、21 条音轨，每条都带播放按钮、进度条和时间显示；同一首歌的两条音轨可以同时播放，直接做「人声 / 伴奏」叠加对比。手机打开也能用。
+
+> 这个页面就是仓库里的 [`player.html`](player.html)，由 GitHub Pages 托管。克隆仓库后双击 `player.html` 也能离线使用，功能完全一致。
+
+### 逐条试听
+
+点表格里的链接，浏览器会用内置播放器直接打开该音频（不下载）。右鍵「另存为」可保存文件。
+
+| # | 曲目 | 时长 | 原始片段 | 人声轨 | 伴奏轨 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Beyond《真的爱你》 | 49.6 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/Beyond%E3%80%8A%E7%9C%9F%E7%9A%84%E7%88%B1%E4%BD%A0%E3%80%8Bcut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/Beyond%E3%80%8A%E7%9C%9F%E7%9A%84%E7%88%B1%E4%BD%A0%E3%80%8Bcut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/Beyond%E3%80%8A%E7%9C%9F%E7%9A%84%E7%88%B1%E4%BD%A0%E3%80%8Bcut_%28Instrumental%29.mp3) |
+| 2 | 刘若英《后来》 | 23.9 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E5%88%98%E8%8B%A5%E8%8B%B1%E3%80%8A%E5%90%8E%E6%9D%A5%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E5%88%98%E8%8B%A5%E8%8B%B1%E3%80%8A%E5%90%8E%E6%9D%A5%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E5%88%98%E8%8B%A5%E8%8B%B1%E3%80%8A%E5%90%8E%E6%9D%A5%E3%80%8B-cut_%28Instrumental%29.mp3) |
+| 3 | 周杰伦《告白气球》 | 17.3 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E5%91%A8%E6%9D%B0%E4%BC%A6%E3%80%8A%E5%91%8A%E7%99%BD%E6%B0%94%E7%90%83%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E5%91%A8%E6%9D%B0%E4%BC%A6%E3%80%8A%E5%91%8A%E7%99%BD%E6%B0%94%E7%90%83%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E5%91%A8%E6%9D%B0%E4%BC%A6%E3%80%8A%E5%91%8A%E7%99%BD%E6%B0%94%E7%90%83%E3%80%8B-cut_%28Instrumental%29.mp3) |
+| 4 | 朴树《平凡之路》 | 18.8 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E6%9C%B4%E6%A0%91%E3%80%8A%E5%B9%B3%E5%87%A1%E4%B9%8B%E8%B7%AF%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%9C%B4%E6%A0%91%E3%80%8A%E5%B9%B3%E5%87%A1%E4%B9%8B%E8%B7%AF%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%9C%B4%E6%A0%91%E3%80%8A%E5%B9%B3%E5%87%A1%E4%B9%8B%E8%B7%AF%E3%80%8B-cut_%28Instrumental%29.mp3) |
+| 5 | 梁静茹《暖暖》 | 20.2 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E6%A2%81%E9%9D%99%E8%8C%B9%E3%80%8A%E6%9A%96%E6%9A%96%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%A2%81%E9%9D%99%E8%8C%B9%E3%80%8A%E6%9A%96%E6%9A%96%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E6%A2%81%E9%9D%99%E8%8C%B9%E3%80%8A%E6%9A%96%E6%9A%96%E3%80%8B-cut_%28Instrumental%29.mp3) |
+| 6 | 胡歌《逍遥叹》 | 21.6 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E8%83%A1%E6%AD%8C%E3%80%8A%E9%80%8D%E9%81%A5%E5%8F%B9%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E8%83%A1%E6%AD%8C%E3%80%8A%E9%80%8D%E9%81%A5%E5%8F%B9%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E8%83%A1%E6%AD%8C%E3%80%8A%E9%80%8D%E9%81%A5%E5%8F%B9%E3%80%8B-cut_%28Instrumental%29.mp3) |
+| 7 | 郑秀文《终身美丽》 | 17.0 s | [▶ 原始](https://github.com/wqzh/vocal_extractor/raw/main/examples/in/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut.mp3) | [▶ 人声](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut_%28Vocals%29.mp3) | [▶ 伴奏](https://github.com/wqzh/vocal_extractor/raw/main/examples/out/%E9%83%91%E7%A7%80%E6%96%87%E3%80%8A%E7%BB%88%E8%BA%AB%E7%BE%8E%E4%B8%BD%E3%80%8B-cut_%28Instrumental%29.mp3) |
+
+`examples/in` 放原始片段，`examples/out` 放分离结果。建议按「原始 → 人声 → 伴奏」的顺序听：
 
 - **人声轨**：只保留演唱，伴奏基本被压掉；
 - **伴奏轨**：去掉人声，保留乐器与和声铺底，可直接用于识曲或翻唱。
 
-**推荐入口：[打开试听页 player.html](player.html)。** 独立页面里每首歌三条音轨都配了播放按钮、进度条、时间显示，同曲多条音轨可同时播放叠加对比，体验比在文档里点零散播放器好得多。双击本地打开即可，也可在仓库目录执行 `python -m http.server 8000` 后访问 `http://localhost:8000/player.html`。
-
-下面是每首歌的内嵌播放器，客户端支持 HTML5 音频时可直接点播放；不支持时会退化为「下载」链接。
-
-<details open>
-<summary><b>Beyond《真的爱你》</b> · 49.6 s</summary>
-
-<p>原始　<audio controls preload="none" src="examples/in/Beyond《真的爱你》cut.mp3"></audio>　<a href="examples/in/Beyond《真的爱你》cut.mp3">下载</a></p>
-
-<p>人声　<audio controls preload="none" src="examples/out/Beyond《真的爱你》cut_(Vocals).mp3"></audio>　<a href="examples/out/Beyond《真的爱你》cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/Beyond《真的爱你》cut_(Instrumental).mp3"></audio>　<a href="examples/out/Beyond《真的爱你》cut_(Instrumental).mp3">下载</a></p>
-
-</details>
-
 <details>
-<summary><b>刘若英《后来》</b> · 23.9 s</summary>
+<summary>为什么 README 里没有内嵌播放器？</summary>
 
-<p>原始　<audio controls preload="none" src="examples/in/刘若英《后来》-cut.mp3"></audio>　<a href="examples/in/刘若英《后来》-cut.mp3">下载</a></p>
+GitHub 会对 README 做 HTML 过滤：音频、视频标签（`audio`、`video`）会被整个移除，`repo/assets/<id>/<uuid>` 形式的附件链接也只渲染成普通文字链接，不会变成播放器。这一点可以抓渲染后的页面确认——播放器标签会变成空段落。
 
-<p>人声　<audio controls preload="none" src="examples/out/刘若英《后来》-cut_(Vocals).mp3"></audio>　<a href="examples/out/刘若英《后来》-cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/刘若英《后来》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/刘若英《后来》-cut_(Instrumental).mp3">下载</a></p>
+所以试听能力放在独立的 [在线试听页](https://wqzh.github.io/vocal_extractor/) 里，README 只保留可点击的音频直链。如果你是在 VS Code、Typora 等支持 HTML 的编辑器里预览本仓库，`player.html` 的本地版本一样可用。
 
 </details>
 
-<details>
-<summary><b>周杰伦《告白气球》</b> · 17.3 s</summary>
-
-<p>原始　<audio controls preload="none" src="examples/in/周杰伦《告白气球》-cut.mp3"></audio>　<a href="examples/in/周杰伦《告白气球》-cut.mp3">下载</a></p>
-
-<p>人声　<audio controls preload="none" src="examples/out/周杰伦《告白气球》-cut_(Vocals).mp3"></audio>　<a href="examples/out/周杰伦《告白气球》-cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/周杰伦《告白气球》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/周杰伦《告白气球》-cut_(Instrumental).mp3">下载</a></p>
-
-</details>
-
-<details>
-<summary><b>朴树《平凡之路》</b> · 18.8 s</summary>
-
-<p>原始　<audio controls preload="none" src="examples/in/朴树《平凡之路》-cut.mp3"></audio>　<a href="examples/in/朴树《平凡之路》-cut.mp3">下载</a></p>
-
-<p>人声　<audio controls preload="none" src="examples/out/朴树《平凡之路》-cut_(Vocals).mp3"></audio>　<a href="examples/out/朴树《平凡之路》-cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/朴树《平凡之路》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/朴树《平凡之路》-cut_(Instrumental).mp3">下载</a></p>
-
-</details>
-
-<details>
-<summary><b>梁静茹《暖暖》</b> · 20.2 s</summary>
-
-<p>原始　<audio controls preload="none" src="examples/in/梁静茹《暖暖》-cut.mp3"></audio>　<a href="examples/in/梁静茹《暖暖》-cut.mp3">下载</a></p>
-
-<p>人声　<audio controls preload="none" src="examples/out/梁静茹《暖暖》-cut_(Vocals).mp3"></audio>　<a href="examples/out/梁静茹《暖暖》-cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/梁静茹《暖暖》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/梁静茹《暖暖》-cut_(Instrumental).mp3">下载</a></p>
-
-</details>
-
-<details>
-<summary><b>胡歌《逍遥叹》</b> · 21.6 s</summary>
-
-<p>原始　<audio controls preload="none" src="examples/in/胡歌《逍遥叹》-cut.mp3"></audio>　<a href="examples/in/胡歌《逍遥叹》-cut.mp3">下载</a></p>
-
-<p>人声　<audio controls preload="none" src="examples/out/胡歌《逍遥叹》-cut_(Vocals).mp3"></audio>　<a href="examples/out/胡歌《逍遥叹》-cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/胡歌《逍遥叹》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/胡歌《逍遥叹》-cut_(Instrumental).mp3">下载</a></p>
-
-</details>
-
-<details>
-<summary><b>郑秀文《终身美丽》</b> · 17.0 s</summary>
-
-<p>原始　<audio controls preload="none" src="examples/in/郑秀文《终身美丽》-cut.mp3"></audio>　<a href="examples/in/郑秀文《终身美丽》-cut.mp3">下载</a></p>
-
-<p>人声　<audio controls preload="none" src="examples/out/郑秀文《终身美丽》-cut_(Vocals).mp3"></audio>　<a href="examples/out/郑秀文《终身美丽》-cut_(Vocals).mp3">下载</a></p>
-
-<p>伴奏　<audio controls preload="none" src="examples/out/郑秀文《终身美丽》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/郑秀文《终身美丽》-cut_(Instrumental).mp3">下载</a></p>
-
-</details>
-
-样例规格：
+### 样例规格
 
 - 时长覆盖 17 – 50 秒，既有短促副歌，也有完整主歌加副歌的段落，用于观察不同长度与编曲密度下的分离稳定性。
 - 原片段码率 128 / 192 kbps 不等；分离输出统一为 192 kbps MP3，结果时长与输入一致（±0.03 s，来自 MP3 帧对齐）。
@@ -166,7 +116,8 @@
 ```
 vocal_extractor/
 ├── README.md              本文件
-├── player.html            试听页（带播放按钮的本地播放器）
+├── player.html            试听页（带播放按钮的播放器，Pages 托管）
+├── index.html             Pages 入口，跳转到 player.html
 ├── examples/
 │   ├── in/                原始歌曲片段（7 首）
 │   └── out/               分离结果，每首两条音轨
