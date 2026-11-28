@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人声 / 伴奏分离 · 试听对比</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --paper:#fffdf9;
+    --ink:#1f1d1a;
+    --ink-soft:#4a453e;
+    --muted:#8b857a;
+    --line:#e6e0d4;
+    --line-strong:#d5cbbb;
+    --accent:#12594e;
+    --accent-soft:#e3efe9;
+    --warm:#ad5520;
+    --warm-soft:#f6e8dd;
+    --cool:#3f6273;
+    --cool-soft:#e5edf1;
+    --serif:"Iowan Old Style","Palatino Linotype","Songti SC","SimSun",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 520px at 12% -10%, #efe9dd 0%, rgba(239,233,221,0) 62%),
+      radial-gradient(900px 420px at 92% 4%, #e7efe9 0%, rgba(231,239,233,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.65;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:56px 24px 88px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:8px}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin:0 0 16px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--line-strong)}
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,4.4vw,42px);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    margin:0 0 14px;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:60ch;color:var(--ink-soft);margin:0 0 22px}
+  .stats{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    color:var(--ink-soft);background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;
+  }
+  .chip b{color:var(--accent);font-weight:600}
+
+  /* ---------- song cards ---------- */
+  .list{margin-top:34px;display:flex;flex-direction:column;gap:18px}
+  .song{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px 16px;
+    box-shadow:0 1px 2px rgba(31,29,26,.04), 0 12px 28px -20px rgba(31,29,26,.28);
+    opacity:0;
+    transform:translateY(10px);
+    animation:rise .5s cubic-bezier(.22,.7,.25,1) forwards;
+  }
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .song-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+  .no{
+    font-family:var(--serif);font-style:italic;font-size:22px;
+    color:var(--line-strong);min-width:34px;line-height:1;
+  }
+  .title{font-family:var(--serif);font-size:19px;font-weight:600;margin:0}
+  .dur{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    letter-spacing:.06em;margin-left:auto;white-space:nowrap;
+  }
+
+  .tracks{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+  .track{
+    display:grid;
+    grid-template-columns:42px 80px 1fr 88px;
+    align-items:center;
+    gap:12px;
+    padding:7px 0;
+    border-top:1px dashed var(--line);
+  }
+  .track:first-child{border-top:0}
+  .track .label{
+    font-size:13px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:7px;white-space:nowrap;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .dot.in{background:var(--muted)}
+  .dot.voc{background:var(--warm)}
+  .dot.inst{background:var(--cool)}
+
+  .play{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid #cfe0d8;
+    background:#f0f7f3;color:var(--accent);
+    display:grid;place-items:center;cursor:pointer;padding:0;
+    transition:background .16s ease,border-color .16s ease,transform .12s ease;
+  }
+  .play:hover{background:var(--accent-soft);border-color:var(--accent)}
+  .play:active{transform:scale(.94)}
+  .play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .play svg{width:16px;height:16px;fill:currentColor;display:block}
+  .play .pause-ico{display:none}
+  .track.playing .play{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .track.playing .play .play-ico{display:none}
+  .track.playing .play .pause-ico{display:block}
+
+  .seek{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:20px;background:transparent;cursor:pointer;margin:0;
+  }
+  .seek::-webkit-slider-runnable-track{
+    height:3px;border-radius:2px;
+    background:linear-gradient(to right, var(--accent) var(--p,0%), var(--line) var(--p,0%));
+  }
+  .seek::-moz-range-track{height:3px;border-radius:2px;background:var(--line)}
+  .seek::-moz-range-progress{height:3px;border-radius:2px;background:var(--accent)}
+  .seek::-webkit-slider-thumb{
+    -webkit-appearance:none;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--accent);
+    margin-top:-4px;transition:transform .12s ease;
+  }
+  .seek:hover::-webkit-slider-thumb{transform:scale(1.15)}
+  .seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--paper);border:1.5px solid var(--accent)}
+  .seek:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+
+  .time{
+    font-family:var(--mono);font-size:11px;
+    color:var(--muted);text-align:right;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .track.playing .time{color:var(--accent)}
+
+  .dl{
+    font-size:11px;color:var(--muted);text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .dl:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .note{
+    margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);line-height:1.9;
+  }
+  footer strong{color:var(--ink-soft);font-weight:600}
+  .backlink{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .backlink:hover{border-bottom-color:var(--accent)}
+
+  @media (max-width:620px){
+    .wrap{padding:36px 16px 64px}
+    .song{padding:16px 15px 12px}
+    .track{grid-template-columns:38px auto 1fr auto;gap:9px}
+    .track .label{font-size:12px}
+    .time{font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .song{animation:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Vocal Extractor · Listening Room</p>
+    <h1>同一首歌，拆成 <em>人声</em> 与 <em>伴奏</em></h1>
+    <p class="lede">
+      七段流行歌曲片段，每首三条音轨：原始混音、剥离伴奏后的清唱、去掉人声的伴奏。
+      点圆钮单独试听，同一首歌的多条音轨可以同时播放、叠加对比。
+    </p>
+    <div class="stats">
+      <span class="chip"><b>7</b> 首曲目</span>
+      <span class="chip"><b>21</b> 条音轨</span>
+      <span class="chip">时长 17 – 50 秒</span>
+      <span class="chip">输出 <b>192</b> kbps MP3</span>
+    </div>
+  </header>
+
+  <main class="list" id="list"></main>
+
+  <footer>
+    <p><strong>怎么听：</strong>先听「原始」建立印象，再切到「人声」听伴奏残留，最后听「伴奏」判断乐器是否完整。同曲两条音轨同时播放，可直观听出分离前后的人声位置变化。</p>
+    <p><strong>建议戴耳机：</strong>外放时低频串扰会掩盖差异，人声轨里的伴奏残留和伴奏轨里的齿音，耳机更容易分辨。</p>
+    <p>样例音频仅用于效果演示，版权归各权利人所有。<a class="backlink" href="README.md">← 返回项目说明</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var SONGS = [
+    { no: "01", artist: "Beyond",   name: "真的爱你",   dur: "49.6", base: "Beyond《真的爱你》cut" },
+    { no: "02", artist: "刘若英",   name: "后来",       dur: "23.9", base: "刘若英《后来》-cut" },
+    { no: "03", artist: "周杰伦",   name: "告白气球",   dur: "17.3", base: "周杰伦《告白气球》-cut" },
+    { no: "04", artist: "朴树",     name: "平凡之路",   dur: "18.8", base: "朴树《平凡之路》-cut" },
+    { no: "05", artist: "梁静茹",   name: "暖暖",       dur: "20.2", base: "梁静茹《暖暖》-cut" },
+    { no: "06", artist: "胡歌",     name: "逍遥叹",     dur: "21.6", base: "胡歌《逍遥叹》-cut" },
+    { no: "07", artist: "郑秀文",   name: "终身美丽",   dur: "17.0", base: "郑秀文《终身美丽》-cut" }
+  ];
+
+  var TRACK_DEFS = [
+    { key: "in",   label: "原始",  cls: "in",   file: function (b) { return "examples/in/" + b + ".mp3"; } },
+    { key: "voc",  label: "人声",  cls: "voc",  file: function (b) { return "examples/out/" + b + "_(Vocals).mp3"; } },
+    { key: "inst", label: "伴奏",  cls: "inst", file: function (b) { return "examples/out/" + b + "_(Instrumental).mp3"; } }
+  ];
+
+  var ICON_PLAY  = '<svg class="play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  var ICON_PAUSE = '<svg class="pause-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>';
+
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  var listEl = document.getElementById("list");
+
+  SONGS.forEach(function (song, idx) {
+    var card = document.createElement("article");
+    card.className = "song";
+    card.style.animationDelay = (idx * 55 + 60) + "ms";
+
+    var head = document.createElement("div");
+    head.className = "song-head";
+    head.innerHTML =
+      '<span class="no">' + song.no + '</span>' +
+      '<h2 class="title">' + song.artist + '《' + song.name + '》</h2>' +
+      '<span class="dur">' + song.dur + ' s</span>';
+    card.appendChild(head);
+
+    var tracksBox = document.createElement("div");
+    tracksBox.className = "tracks";
+
+    TRACK_DEFS.forEach(function (def) {
+      var src = def.file(song.base);
+
+      var row = document.createElement("div");
+      row.className = "track";
+      row.dataset.key = def.key;
+
+      var btn = document.createElement("button");
+      btn.className = "play";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "播放 " + def.label);
+      btn.innerHTML = ICON_PLAY + ICON_PAUSE;
+
+      var label = document.createElement("span");
+      label.className = "label";
+      label.innerHTML = '<i class="dot ' + def.cls + '"></i><span class="txt">' + def.label + '</span>';
+
+      var seek = document.createElement("input");
+      seek.className = "seek";
+      seek.type = "range";
+      seek.min = "0";
+      seek.max = "1000";
+      seek.value = "0";
+      seek.step = "1";
+      seek.setAttribute("aria-label", song.artist + "《" + song.name + "》" + def.label + " 播放进度");
+
+      var time = document.createElement("span");
+      time.className = "time";
+      time.textContent = "0:00 / " + fmt(Number(song.dur));
+
+      var audio = document.createElement("audio");
+      audio.preload = "none";
+      audio.src = encodeURI(src);
+
+      row.appendChild(btn);
+      row.appendChild(label);
+      row.appendChild(seek);
+      row.appendChild(time);
+      row.appendChild(audio);
+      tracksBox.appendChild(row);
+
+      var seeking = false;
+
+      btn.addEventListener("click", function () {
+        var playing = !audio.paused && !audio.ended;
+        if (playing) {
+          audio.pause();
+          return;
+        }
+        // 只停止其它歌曲的音频，同曲音轨允许叠加对比
+        document.querySelectorAll("audio").forEach(function (other) {
+          if (other !== audio && other.closest(".song") !== card) other.pause();
+        });
+        if (audio.ended) audio.currentTime = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { /* 解码失败或用户中断，保持静默 */ });
+      });
+
+      audio.addEventListener("play", function () {
+        row.classList.add("playing");
+        btn.setAttribute("aria-label", "暂停 " + def.label);
+      });
+      audio.addEventListener("pause", function () {
+        row.classList.remove("playing");
+        btn.setAttribute("aria-label", "播放 " + def.label);
+      });
+      audio.addEventListener("ended", function () {
+        row.classList.remove("playing");
+        seek.value = "0";
+        seek.style.setProperty("--p", "0%");
+      });
+      audio.addEventListener("loadedmetadata", function () {
+        time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+      });
+      audio.addEventListener("timeupdate", function () {
+        if (seeking || !audio.duration) return;
+        var r = audio.currentTime / audio.duration;
+        seek.value = String(Math.round(r * 1000));
+        seek.style.setProperty("--p", (r * 100).toFixed(2) + "%");
+        time.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+      });
+
+      seek.addEventListener("input", function () {
+        seeking = true;
+        var r = Number(seek.value) / 1000;
+        seek.style.setProperty("--p", (r * 100).toFixed(2) + "%");
+        if (audio.duration) time.textContent = fmt(r * audio.duration) + " / " + fmt(audio.duration);
+      });
+      seek.addEventListener("change", function () {
+        if (audio.duration) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+        seeking = false;
+      });
+      seek.addEventListener("pointerup", function () {
+        if (audio.duration && seeking) {
+          audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+          seeking = false;
+        }
+      });
+    });
+
+    card.appendChild(tracksBox);
+
+    var note = document.createElement("p");
+    note.className = "note";
+    note.innerHTML =
+      '原始 <a class="dl" href="' + encodeURI("examples/in/" + song.base + ".mp3") + '" download>下载</a>' +
+      ' · 人声 <a class="dl" href="' + encodeURI("examples/out/" + song.base + "_(Vocals).mp3") + '" download>下载</a>' +
+      ' · 伴奏 <a class="dl" href="' + encodeURI("examples/out/" + song.base + "_(Instrumental).mp3") + '" download>下载</a>';
+    card.appendChild(note);
+
+    listEl.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

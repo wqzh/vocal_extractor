@@ -72,15 +72,86 @@
 - **人声轨**：只保留演唱，伴奏基本被压掉；
 - **伴奏轨**：去掉人声，保留乐器与和声铺底，可直接用于识曲或翻唱。
 
-| # | 曲目 | 时长 | 原始片段 | 人声轨 | 伴奏轨 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Beyond《真的爱你》 | 49.6 s | [原始](<examples/in/Beyond《真的爱你》cut.mp3>) | [人声](<examples/out/Beyond《真的爱你》cut_(Vocals).mp3>) | [伴奏](<examples/out/Beyond《真的爱你》cut_(Instrumental).mp3>) |
-| 2 | 刘若英《后来》 | 23.9 s | [原始](<examples/in/刘若英《后来》-cut.mp3>) | [人声](<examples/out/刘若英《后来》-cut_(Vocals).mp3>) | [伴奏](<examples/out/刘若英《后来》-cut_(Instrumental).mp3>) |
-| 3 | 周杰伦《告白气球》 | 17.3 s | [原始](<examples/in/周杰伦《告白气球》-cut.mp3>) | [人声](<examples/out/周杰伦《告白气球》-cut_(Vocals).mp3>) | [伴奏](<examples/out/周杰伦《告白气球》-cut_(Instrumental).mp3>) |
-| 4 | 朴树《平凡之路》 | 18.8 s | [原始](<examples/in/朴树《平凡之路》-cut.mp3>) | [人声](<examples/out/朴树《平凡之路》-cut_(Vocals).mp3>) | [伴奏](<examples/out/朴树《平凡之路》-cut_(Instrumental).mp3>) |
-| 5 | 梁静茹《暖暖》 | 20.2 s | [原始](<examples/in/梁静茹《暖暖》-cut.mp3>) | [人声](<examples/out/梁静茹《暖暖》-cut_(Vocals).mp3>) | [伴奏](<examples/out/梁静茹《暖暖》-cut_(Instrumental).mp3>) |
-| 6 | 胡歌《逍遥叹》 | 21.6 s | [原始](<examples/in/胡歌《逍遥叹》-cut.mp3>) | [人声](<examples/out/胡歌《逍遥叹》-cut_(Vocals).mp3>) | [伴奏](<examples/out/胡歌《逍遥叹》-cut_(Instrumental).mp3>) |
-| 7 | 郑秀文《终身美丽》 | 17.0 s | [原始](<examples/in/郑秀文《终身美丽》-cut.mp3>) | [人声](<examples/out/郑秀文《终身美丽》-cut_(Vocals).mp3>) | [伴奏](<examples/out/郑秀文《终身美丽》-cut_(Instrumental).mp3>) |
+**推荐入口：[打开试听页 player.html](player.html)。** 独立页面里每首歌三条音轨都配了播放按钮、进度条、时间显示，同曲多条音轨可同时播放叠加对比，体验比在文档里点零散播放器好得多。双击本地打开即可，也可在仓库目录执行 `python -m http.server 8000` 后访问 `http://localhost:8000/player.html`。
+
+下面是每首歌的内嵌播放器，客户端支持 HTML5 音频时可直接点播放；不支持时会退化为「下载」链接。
+
+<details open>
+<summary><b>Beyond《真的爱你》</b> · 49.6 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/Beyond《真的爱你》cut.mp3"></audio>　<a href="examples/in/Beyond《真的爱你》cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/Beyond《真的爱你》cut_(Vocals).mp3"></audio>　<a href="examples/out/Beyond《真的爱你》cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/Beyond《真的爱你》cut_(Instrumental).mp3"></audio>　<a href="examples/out/Beyond《真的爱你》cut_(Instrumental).mp3">下载</a></p>
+
+</details>
+
+<details>
+<summary><b>刘若英《后来》</b> · 23.9 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/刘若英《后来》-cut.mp3"></audio>　<a href="examples/in/刘若英《后来》-cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/刘若英《后来》-cut_(Vocals).mp3"></audio>　<a href="examples/out/刘若英《后来》-cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/刘若英《后来》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/刘若英《后来》-cut_(Instrumental).mp3">下载</a></p>
+
+</details>
+
+<details>
+<summary><b>周杰伦《告白气球》</b> · 17.3 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/周杰伦《告白气球》-cut.mp3"></audio>　<a href="examples/in/周杰伦《告白气球》-cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/周杰伦《告白气球》-cut_(Vocals).mp3"></audio>　<a href="examples/out/周杰伦《告白气球》-cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/周杰伦《告白气球》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/周杰伦《告白气球》-cut_(Instrumental).mp3">下载</a></p>
+
+</details>
+
+<details>
+<summary><b>朴树《平凡之路》</b> · 18.8 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/朴树《平凡之路》-cut.mp3"></audio>　<a href="examples/in/朴树《平凡之路》-cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/朴树《平凡之路》-cut_(Vocals).mp3"></audio>　<a href="examples/out/朴树《平凡之路》-cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/朴树《平凡之路》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/朴树《平凡之路》-cut_(Instrumental).mp3">下载</a></p>
+
+</details>
+
+<details>
+<summary><b>梁静茹《暖暖》</b> · 20.2 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/梁静茹《暖暖》-cut.mp3"></audio>　<a href="examples/in/梁静茹《暖暖》-cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/梁静茹《暖暖》-cut_(Vocals).mp3"></audio>　<a href="examples/out/梁静茹《暖暖》-cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/梁静茹《暖暖》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/梁静茹《暖暖》-cut_(Instrumental).mp3">下载</a></p>
+
+</details>
+
+<details>
+<summary><b>胡歌《逍遥叹》</b> · 21.6 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/胡歌《逍遥叹》-cut.mp3"></audio>　<a href="examples/in/胡歌《逍遥叹》-cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/胡歌《逍遥叹》-cut_(Vocals).mp3"></audio>　<a href="examples/out/胡歌《逍遥叹》-cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/胡歌《逍遥叹》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/胡歌《逍遥叹》-cut_(Instrumental).mp3">下载</a></p>
+
+</details>
+
+<details>
+<summary><b>郑秀文《终身美丽》</b> · 17.0 s</summary>
+
+<p>原始　<audio controls preload="none" src="examples/in/郑秀文《终身美丽》-cut.mp3"></audio>　<a href="examples/in/郑秀文《终身美丽》-cut.mp3">下载</a></p>
+
+<p>人声　<audio controls preload="none" src="examples/out/郑秀文《终身美丽》-cut_(Vocals).mp3"></audio>　<a href="examples/out/郑秀文《终身美丽》-cut_(Vocals).mp3">下载</a></p>
+
+<p>伴奏　<audio controls preload="none" src="examples/out/郑秀文《终身美丽》-cut_(Instrumental).mp3"></audio>　<a href="examples/out/郑秀文《终身美丽》-cut_(Instrumental).mp3">下载</a></p>
+
+</details>
 
 样例规格：
 
@@ -95,6 +166,7 @@
 ```
 vocal_extractor/
 ├── README.md              本文件
+├── player.html            试听页（带播放按钮的本地播放器）
 ├── examples/
 │   ├── in/                原始歌曲片段（7 首）
 │   └── out/               分离结果，每首两条音轨
@@ -106,4 +178,5 @@ vocal_extractor/
 
 - 样例音频仅用于效果演示与试听对比，版权归各权利人所有，请勿用于商业用途。
 - 本仓库展示的是分离效果与实测性能，不含模型权重与部署代码；如需对接，按第 2 节的 ONNX 部署方式集成。
+- `player.html` 用原生 DOM 拼装播放列表，不依赖任何框架或网络资源，离线双击即可使用；音频路径按仓库内相对位置解析，请保持 `player.html` 与 `examples/` 同级。
 - 性能数据为项目实测记录，不同机器、不同 ONNX Runtime 版本与线程配置会有差异，引用时请以同口径复测。
