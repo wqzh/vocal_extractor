@@ -58,6 +58,7 @@
 | --- | --- | --- | --- | --- |
 | CPU | Intel Core i7-7700 | 46.83 s | 0.96 | 1× |
 | CPU | Intel Xeon Platinum 8457C | 13.40 s / 13.82 s | 0.27 – 0.28 | ≈ 3.5× |
+| GPU | NVIDIA GeForce 1050Ti（4 GB） | 12.41 s | 0.25 | ≈ 3.8× |
 | GPU | NVIDIA RTX 4090D（24 GB） | 5.41 s / 5.29 s | 0.11 | ≈ 8.8× |
 
 > RTF（Real-Time Factor）= 推理耗时 ÷ 音频时长。RTF < 1 表示处理速度快于实时；上面的数字越小越快。
